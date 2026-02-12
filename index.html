@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Done & To Do — Alto Fundoo | Spec Review</title>
+  <style>
+    :root{
+      --bg:#f7f8fc;
+      --panel:#ffffff;
+      --border:#e6e8f0;
+      --text:#111827;
+      --muted:#4b5563;
+      --soft:#6b7280;
+      --accent:#5b21b6;
+      --ok:#16a34a;
+      --warn:#d97706;
+      --danger:#dc2626;
+      --shadow: 0 16px 42px rgba(17,24,39,.08);
+      --radius:16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text)}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+    header{
+      background:linear-gradient(135deg, rgba(91,33,182,.10), rgba(255,255,255,.75));
+      border:1px solid var(--border);
+      border-radius:calc(var(--radius) + 6px);
+      box-shadow:var(--shadow);
+      padding:18px 18px 14px;
+    }
+    h1{margin:0;font-size:22px;letter-spacing:.2px}
+    .sub{margin-top:8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;font-size:13px}
+    .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(255,255,255,.9);
+      padding:6px 10px;border-radius:999px}
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--accent)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:14px 14px 12px;
+    }
+    h2{margin:0 0 10px;font-size:14px;color:var(--text);display:flex;align-items:center;gap:10px}
+    .badge{font-size:11px;border:1px solid var(--border);background:#fbfbff;border-radius:999px;padding:4px 8px;color:var(--muted)}
+    .list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+    .item{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px 12px;
+      background:#ffffff;
+    }
+    .top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+    .title{font-weight:650;font-size:13.5px;line-height:1.25}
+    .meta{margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.45}
+    .owner{font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tag{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:999px;border:1px solid var(--border);
+      font-size:12px;color:var(--muted);background:#fbfbff}
+    .s{width:9px;height:9px;border-radius:999px}
+    .ok .s{background:var(--ok)}
+    .warn .s{background:var(--warn)}
+    .danger .s{background:var(--danger)}
+    .ok{border-color:rgba(22,163,74,.25);background:rgba(22,163,74,.06);color:#14532d}
+    .warn{border-color:rgba(217,119,6,.25);background:rgba(217,119,6,.06);color:#7c2d12}
+    .danger{border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.06);color:#7f1d1d}
+    .section{margin-top:14px}
+    footer{margin-top:14px;color:var(--soft);font-size:12px;text-align:center}
+    .small{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Done & To Do — Alto Fundoo (Specification Review)</h1>
+      <div class="sub">
+        <span class="chip"><span class="dot"></span><b>Meeting:</b> 12 Feb 2026</span>
+        <span class="chip"><span class="dot" style="background:#16a34a"></span><b>Purpose:</b> track what’s done vs what’s next</span>
+        <span class="chip"><span class="dot" style="background:#d97706"></span><b>Sources:</b> meeting minutes</span>
+      </div>
+      <p class="small">
+        Owners are attached where the meeting explicitly mentions them; otherwise it’s assigned to the most likely team.
+      </p>
+    </header>
+
+    <div class="grid">
+      <!-- DONE -->
+      <section class="card">
+        <h2>✅ Done <span class="badge">Confirmed during the meeting</span></h2>
+        <div class="list">
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Reallocation eligibility rules clarified</div>
+                <div class="meta">
+                  Eligibility = same dealer network + same contract type + available for long-term investment + available for advisory code.
+                  “Product catalog restriction” interpreted as <b>visibility constraints</b> (not currency restriction).
+                </div>
+                <div class="tags">
+                  <span class="tag ok"><span class="s"></span>Decision</span>
+                  <span class="tag"><b>Area:</b>&nbsp;Reallocation</span>
+                </div>
+              </div>
+              <div class="owner">Owner: Yacoub (implementation)</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Basket rule “not possible” clarified</div>
+                <div class="meta">
+                  Same fund cannot exist twice in basket/portfolio. Re-adding is allowed only if the fund is no longer present.
+                </div>
+                <div class="tags">
+                  <span class="tag ok"><span class="s"></span>Decision</span>
+                  <span class="tag"><b>Area:</b>&nbsp;Basket rules</span>
+                </div>
+              </div>
+              <div class="owner">Owner: Team</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Premium fee input confirmed</div>
+                <div class="meta">
+                  For premium contract types, fee % is entered by the advisor (not automatically filled by API),
+                  consistently across funds / portfolios / programs.
+                </div>
+                <div class="tags">
+                  <span class="tag ok"><span class="s"></span>Decision</span>
+                  <span class="tag"><b>Area:</b>&nbsp;Fees</span>
+                </div>
+              </div>
+              <div class="owner">Owner: Team</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Investment overview date — working behavior agreed</div>
+                <div class="meta">
+                  Display date when acquisition workflow started; when resuming from “save in progress”, use the stored date from that saved item.
+                  (Edge cases still open — listed in To Do.)
+                </div>
+                <div class="tags">
+                  <span class="tag ok"><span class="s"></span>Working agreement</span>
+                  <span class="tag"><b>Area:</b>&nbsp;Save in progress</span>
+                </div>
+              </div>
+              <div class="owner">Owner: Team</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TO DO -->
+      <section class="card">
+        <h2>🧩 To Do <span class="badge">Actions + confirmations needed</span></h2>
+        <div class="list">
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Send technical email: API lists strategy (countries/currencies/banks)</div>
+                <div class="meta">
+                  Explain rationale (proxy mode) and provide expected number of calls per screen; address performance/caching concern.
+                </div>
+                <div class="tags">
+                  <span class="tag warn"><span class="s"></span>Action</span>
+                  <span class="tag"><b>Owner:</b>&nbsp;MO / Tech team</span>
+                </div>
+              </div>
+              <div class="owner">Named: (not explicit) — assign MO/Tech</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Formal Change Request: remove entry fee feature</div>
+                <div class="meta">
+                  Client stated entry fee is irrelevant and should be removed; confirm scope so dev doesn’t implement unnecessarily.
+                </div>
+                <div class="tags">
+                  <span class="tag warn"><span class="s"></span>Action</span>
+                  <span class="tag"><b>Owner:</b>&nbsp;Client</span>
+                </div>
+              </div>
+              <div class="owner">Named: Dita (client side)</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Confirm portfolio behavior vs basket (empty-only vs rewrite warning)</div>
+                <div class="meta">
+                  Working assumption: portfolio can be added only if basket is empty. Client to confirm with <b>Dominika</b> (and check preset solutions).
+                </div>
+                <div class="tags">
+                  <span class="tag warn"><span class="s"></span>Confirmation</span>
+                  <span class="tag"><b>Owner:</b>&nbsp;Client (Dita)</span>
+                </div>
+              </div>
+              <div class="owner">Named: Dominika (to confirm)</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Save-in-progress edge cases — specify expected rules</div>
+                <div class="meta">
+                  Define what happens if fees change between save/resume; if a fund no longer exists when resuming; and date precedence (start vs save vs resume).
+                </div>
+                <div class="tags">
+                  <span class="tag warn"><span class="s"></span>Spec needed</span>
+                  <span class="tag"><b>Owner:</b>&nbsp;Client + Team</span>
+                </div>
+              </div>
+              <div class="owner">Named: Yacoub (open ticket)</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Kafka pre-prod test + unblock connectivity constraints</div>
+                <div class="meta">
+                  Test consumption in pre-prod; validate daily topics/connectivity constraints before reconciliation. Coordinate with <b>Amundi Paris / Omar</b>.
+                </div>
+                <div class="tags">
+                  <span class="tag danger"><span class="s"></span>High risk / timing</span>
+                  <span class="tag"><b>Owner:</b>&nbsp;Team + Antoine</span>
+                </div>
+              </div>
+              <div class="owner">Named: Antoine; Omar (dependency)</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Reconciliation planning (next week) — confirm readiness</div>
+                <div class="meta">
+                  Client intends reconciliation next week; risk of redo if daily topics/connectivity are not validated.
+                </div>
+                <div class="tags">
+                  <span class="tag warn"><span class="s"></span>Planned</span>
+                  <span class="tag"><b>Owner:</b>&nbsp;Client</span>
+                </div>
+              </div>
+              <div class="owner">Named: Dita (client side)</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="top">
+              <div>
+                <div class="title">Confirm if any additional reallocation exclusion rules exist</div>
+                <div class="meta">
+                  Client to inform team if there are any extra “can’t select” constraints beyond the stated eligibility.
+                </div>
+                <div class="tags">
+                  <span class="tag warn"><span class="s"></span>Confirmation</span>
+                  <span class="tag"><b>Owner:</b>&nbsp;Client (Dita)</span>
+                </div>
+              </div>
+              <div class="owner">Named: Dita</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <section class="card section">
+      <h2>📌 Owner map <span class="badge">Who is involved</span></h2>
+      <div class="list">
+        <div class="item">
+          <div class="title">Client side</div>
+          <div class="meta">Dita (primary), Dominika (portfolio rule confirmation), Antoine (coordination), Omar / Amundi Paris (Kafka dependency)</div>
+        </div>
+        <div class="item">
+          <div class="title">Delivery side</div>
+          <div class="meta">Yacoub (implementation + tickets), MO/Tech team (API rationale email), broader team (Kafka + integration)</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Last updated: 12 Feb 2026 — based on the meeting minutes.</footer>
+  </div>
+</body>
+</html>
