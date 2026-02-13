@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meeting Minutes — Weekly Project Committee | ALTO Fundoo</title>
+  <style>
+    :root{
+      --bg:#f7f8fc;
+      --panel:#ffffff;
+      --border:#e6e8f0;
+      --text:#111827;
+      --muted:#4b5563;
+      --soft:#6b7280;
+      --accent:#5b21b6;
+      --ok:#16a34a;
+      --warn:#d97706;
+      --danger:#dc2626;
+      --shadow: 0 16px 42px rgba(17,24,39,.08);
+      --radius:16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text)}
+    .wrap{max-width:1040px;margin:0 auto;padding:26px 16px 60px}
+    header{
+      background:linear-gradient(135deg, rgba(91,33,182,.10), rgba(255,255,255,.85));
+      border:1px solid var(--border);
+      border-radius:calc(var(--radius) + 6px);
+      box-shadow:var(--shadow);
+      padding:18px 18px 14px;
+    }
+    h1{margin:0;font-size:20px;letter-spacing:.2px;line-height:1.25}
+    .sub{margin-top:8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;font-size:13px}
+    .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:rgba(255,255,255,.92);
+      padding:6px 10px;border-radius:999px}
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--accent)}
+    .grid{display:grid;grid-template-columns: 1.05fr .95fr;gap:14px;margin-top:14px}
+    @media (max-width:920px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:14px 14px 12px;
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:14px;
+      display:flex;align-items:center;gap:10px
+    }
+    .badge{
+      font-size:11px;border:1px solid var(--border);background:#fbfbff;
+      border-radius:999px;padding:4px 8px;color:var(--muted)
+    }
+    .list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+    .item{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px 12px;
+      background:#ffffff;
+    }
+    .title{font-weight:650;font-size:13.5px;line-height:1.25}
+    .meta{margin-top:6px;color:var(--muted);font-size:12.5px;line-height:1.5}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tag{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:999px;border:1px solid var(--border);
+      font-size:12px;color:var(--muted);background:#fbfbff}
+    .s{width:9px;height:9px;border-radius:999px}
+    .ok .s{background:var(--ok)} .warn .s{background:var(--warn)} .danger .s{background:var(--danger)}
+    .tag.ok{border-color:rgba(22,163,74,.25);background:rgba(22,163,74,.06);color:#14532d}
+    .tag.warn{border-color:rgba(217,119,6,.25);background:rgba(217,119,6,.06);color:#7c2d12}
+    .tag.danger{border-color:rgba(220,38,38,.25);background:rgba(220,38,38,.06);color:#7f1d1d}
+    ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12.8px;line-height:1.55}
+    li{margin:6px 0}
+    table{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;overflow:hidden;border-radius:14px;border:1px solid var(--border)}
+    th,td{padding:10px 10px;font-size:12.8px;border-bottom:1px solid rgba(17,24,39,.06);vertical-align:top}
+    th{background:#fbfbff;color:#374151;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.2px}
+    tr:last-child td{border-bottom:none}
+    .owner{font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+    .printbar{margin-top:10px;display:flex;justify-content:flex-end}
+    .btn{
+      cursor:pointer;border:1px solid var(--border);background:#ffffff;color:var(--text);
+      padding:9px 11px;border-radius:12px;font-size:13px;display:inline-flex;gap:10px;align-items:center;
+      box-shadow: 0 8px 24px rgba(17,24,39,.06);
+    }
+    .btn:hover{background:#fbfbff}
+    footer{margin-top:14px;color:var(--soft);font-size:12px;text-align:center}
+    @media print{
+      body{background:#fff}
+      header,.card{box-shadow:none}
+      .btn{display:none}
+      .wrap{max-width:none;padding:14px}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Meeting Minutes — Weekly Project Committee | ALTO Fundoo / Minotore</h1>
+      <div class="sub">
+        <span class="chip"><span class="dot"></span><b>Date/Time:</b>&nbsp;13 Feb 2026 — 09:36</span>
+        <span class="chip"><span class="dot" style="background:var(--ok)"></span><b>Format:</b>&nbsp;Weekly status committee</span>
+        <span class="chip"><span class="dot" style="background:var(--warn)"></span><b>Scope:</b>&nbsp;Go-live readiness, testing, reconciliation</span>
+      </div>
+      <div class="printbar">
+        <button class="btn" onclick="window.print()" title="Print / Save as PDF">🖨️ Print <span class="owner">Ctrl/⌘ + P</span></button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT -->
+      <section class="card">
+        <h2>✅ One-page summary <span class="badge">Email-ready</span></h2>
+
+        <div class="list">
+          <div class="item">
+            <div class="title">1) Status & key points</div>
+            <div class="meta">
+              <ul>
+                <li><b>Pre-prod is urgent:</b> AMUNDI Technology must upgrade application versions to enable Minotore testing.</li>
+                <li><b>New AMUNDI role</b> (workaround for prod data constraints) delivered by Minotore → deploy to <b>pre-prod today</b>, then same version to prod to secure <b>reconciliation this weekend</b>.</li>
+                <li><b>Testing/tickets:</b> 8 tickets raised incl. 2 blockers (likely WAF/network side). <b>CZ OK</b>; <b>SK still 1 blocker</b>.</li>
+                <li><b>Jira hygiene:</b> client requests frequent ticket updates even when issues are outside Minotore scope.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag ok"><span class="s"></span>Aligned</span>
+              <span class="tag"><span class="s" style="background:var(--accent)"></span>Go-live</span>
+              <span class="tag"><span class="s" style="background:var(--accent)"></span>Testing</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="title">2) Risks</div>
+            <div class="meta">
+              <ul>
+                <li><b>Kafka retention:</b> topics expiry/retention = <b>7 days</b> → missing the window risks redo of reconciliation.</li>
+                <li><b>Reconciliation is manual</b> (likely Saturday). Decision to run <b>this weekend vs postpone one week</b> depends on AMUNDI Tech deployment speed.</li>
+                <li><b>Scaling:</b> current reconciliation for 2 dealer networks won’t scale to 40+ without automation/capacity.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag danger"><span class="s"></span>High risk</span>
+              <span class="tag warn"><span class="s"></span>Decision pending</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="title">3) Decisions / alignments</div>
+            <div class="meta">
+              <ul>
+                <li><b>Deploy pre-prod first</b>, then promote the same version to <b>prod</b> if validated.</li>
+                <li><b>Go/No-Go target:</b> <b>18 Feb 2026</b> (subject to readiness).</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag ok"><span class="s"></span>Decision</span>
+              <span class="tag"><span class="s" style="background:var(--accent)"></span>Release</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="title">4) Delivery notes</div>
+            <div class="meta">
+              <ul>
+                <li><b>Ticket 301</b> closed and accepted.</li>
+                <li>Ongoing dev: <b>product catalogue business rules</b> (last line), <b>favorites/dashboard/news</b>; detailed progress % to be shared in next steering.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag ok"><span class="s"></span>Progress</span>
+              <span class="tag"><span class="s" style="background:var(--accent)"></span>Backlog</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT -->
+      <aside class="card">
+        <h2>👥 Attendees & actions <span class="badge">Owners</span></h2>
+
+        <div class="item">
+          <div class="title">Attendees (heard)</div>
+          <div class="meta">
+            Hayfa Sassi, Antoine Casabianca, Nadia Kharadja, Nova Dita, Mourad Kamoun, Eva Hubena, Vendulka Kluckova (+ others mentioned)
+          </div>
+        </div>
+
+        <table aria-label="Action Items">
+          <thead>
+            <tr>
+              <th style="width:32%;">Owner</th>
+              <th>Action</th>
+              <th style="width:22%;">Due</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>AMUNDI Technology</b> <div class="owner">(escalated by Nadia)</div></td>
+              <td>Upgrade AMUNDI apps + deploy new version/new role to <b>pre-prod</b>.</td>
+              <td><b>13 Feb</b></td>
+            </tr>
+            <tr>
+              <td><b>Antoine</b></td>
+              <td>Align <b>Keycloak/Kafka</b> setup; call with <b>Omar + Thomas Schreiter</b>.</td>
+              <td><b>13 Feb</b></td>
+            </tr>
+            <tr>
+              <td><b>Hayfa</b></td>
+              <td>Send status email confirming reconciliation: <b>this weekend vs postponed</b>.</td>
+              <td><b>EOD 13 Feb</b></td>
+            </tr>
+            <tr>
+              <td><b>Antoine</b></td>
+              <td>Follow up on <b>SK blocker</b> (network/WAF side).</td>
+              <td>ASAP</td>
+            </tr>
+            <tr>
+              <td><b>Minotore team</b></td>
+              <td>Update <b>Jira</b> tickets with progress/notes (even if not Minotore-owned).</td>
+              <td>ASAP</td>
+            </tr>
+            <tr>
+              <td><b>Dita</b></td>
+              <td>Provide/confirm target dates for <b>missing specs</b> (basket date outdated).</td>
+              <td>ASAP</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:10px" class="item">
+          <div class="title">Next checkpoint</div>
+          <div class="meta">
+            Go/No-Go target: <b>18 Feb 2026</b> (depends on pre-prod/prod readiness & reconciliation window).
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>Tip: use “Print” → “Save as PDF” to email a clean one-page attachment.</footer>
+  </div>
+</body>
+</html>
